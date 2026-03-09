@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop</title>
+    <link rel="stylesheet" href="workshop-CSS&JS/Style.css">
+    <link rel="icon" type="image/png" href="images/logo-light.svg">
+</head>
+
+<body>
+    <header class="header" id="header-shop">
+        <nav class="nav container">
+            <a href="#" class="nav__logo"><img src="images/Logo_BMW.svg" alt="BMW"></a>
+
+            <!-- Desktop list — becomes the slide-down mobile menu on ≤768px -->
+            <ul class="nav__list">
+                <li class="nav__item"><a class="nav__link-shop" href="Home.html"><span>Home</span></a></li>
+                <li class="nav__item"><a class="nav__link-shop" href="Items.html"><span>Models</span></a></li>
+                <li class="nav__item"><a class="nav__link-shop" href="Shop.html"><span>Shop</span></a></li>
+                <li class="nav__item"><a class="nav__link-shop" href="contact.html"><span>Contact Us</span></a></li>
+            </ul>
+
+            <!-- Hamburger: hidden on desktop, shown on ≤768px -->
+            <button class="nav__hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <p class="p-shop-1">FIND YOUR BMW.</p>
+
+    <div class="shop-cards-wrapper">
+        <div class="card-1">
+            <img class="img-1" src="images/Bmw-shop-imge.webp" alt="BMW XM">
+            <p class="p-img-shop" id="description">THE XM</p>
+            <p class="p-img-shop-1">PLUG-IN HYBRID</p>
+            <p class="p-img-shop-1" id="price">Price: $159,995</p>
+            <button class="button-shop" onclick="addToBasket('selectCar')">ADD TO BASKET</button>
+            <select class="slc-shop" id="selectCar">
+                <option selected value="car1">BMW XM</option>
+                <option value="car2">BMW XM LABEL RED</option>
+            </select>
+        </div>
+
+        <div class="card-2">
+            <img class="img" src="images/Blacl.bmw-4.webp" alt="BMW M8">
+            <p class="p-img-shop" id="descriptionTo">The BMW M8</p>
+            <p class="p-img-shop-1">PETROL</p>
+            <p class="p-img-shop-1" id="priceTo">Price: $150,975</p>
+            <button class="button-shop" onclick="addToBasket('selectCar2')">ADD TO BASKET</button>
+            <select class="slc-shop" id="selectCar2">
+                <option value="car3">The BMW M8</option>
+                <option value="car4">BMW M8 Gran Coupé</option>
+                <option value="car5">BMW M850i xDrive Gran Coupé</option>
+            </select>
+        </div>
+
+        <div class="card-3">
+            <img class="img-3" src="images/bmw-shop-img-3.webp" alt="BMW iX3">
+            <p class="p-img-shop" id="descriptionTh">THE iX3</p>
+            <p class="p-img-shop-1">FULL-ELECTRIC</p>
+            <p class="p-img-shop-1" id="priceTh">Price: $70,000</p>
+            <button class="button-shop" onclick="addToBasket('selectCar3')">ADD TO BASKET</button>
+            <select class="slc-shop" id="selectCar3">
+                <option selected value="car6">THE iX3 MODEL IMPRESSIV</option>
+                <option value="car7">THE iX3 MODEL INSPIRING</option>
+            </select>
+        </div>
+
+        <div class="card-4">
+            <img class="img" src="images/gold.carbmw.webp" alt="BMW i7">
+            <p class="p-img-shop" id="descriptionFo">THE BMW i7</p>
+            <p class="p-img-shop-1">FULL-ELECTRIC</p>
+            <p class="p-img-shop-1" id="priceFo">Price: $169,495</p>
+            <button class="button-shop" onclick="addToBasket('selectCar4')">ADD TO BASKET</button>
+            <select class="slc-shop" id="selectCar4">
+                <option selected value="car8">BMW i7 M70 xDRIVE</option>
+                <option value="car9">BMW M760e xDRIVE SEDAN</option>
+            </select>
+        </div>
+
+        <div class="card-5">
+            <img class="img-2" src="images/bmw-shop-img-2.webp" alt="BMW X6 M">
+            <p class="p-img-shop" id="descriptionFi">THE X6 M</p>
+            <p class="p-img-shop-1">PETROL</p>
+            <p class="p-img-shop-1" id="priceFi">Price: $128,195</p>
+            <button class="button-shop" onclick="addToBasket('selectCar5')">ADD TO BASKET</button>
+            <select class="slc-shop" id="selectCar5">
+                <option selected value="car10">BMW X6 M Competition</option>
+                <option value="car11">X6 M60i xDrive</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="card-6">
+        <p class="basket">BASKET</p>
+        <hr>
+        <p class="p-basket">Choose your payment method</p>
+        <form id="checkoutForm" onsubmit="return checkout()">
+            <div class="payment-radio-group">
+                <label class="p-basket-1"><input required class="method" type="radio" name="card" value="Visa">
+                    Visa</label>
+                <label class="p-basket-2"><input required class="method" type="radio" name="card" value="Mastercard">
+                    MasterCard</label>
+            </div>
+            <label class="p-basket-3">Card Number
+                <input class="gap" type="text" size="3" maxlength="4" required>
+                <input class="gap" type="text" size="3" maxlength="4" required>
+                <input class="gap" type="text" size="3" maxlength="4" required>
+                <input class="gap" type="text" size="3" maxlength="4" required>
+            </label>
+            <label class="p-basket-4">Expire Date
+                <select class="month" required>
+                    <option value="" selected>Month</option>
+                    <option value="01">01</option>
+                    <option value="02">02</option>
+                    <option value="03">03</option>
+                    <option value="04">04</option>
+                    <option value="05">05</option>
+                    <option value="06">06</option>
+                    <option value="07">07</option>
+                    <option value="08">08</option>
+                    <option value="09">09</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                </select>
+                <select class="year" required>
+                    <option value="" selected>Year</option>
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
+                    <option value="2031">2031</option>
+                    <option value="2032">2032</option>
+                    <option value="2033">2033</option>
+                </select>
+            </label>
+            <label class="p-basket-5">CVV <input class="cvv" required type="text" maxlength="3"></label>
+            <p id="totalCost">Total: $0.00</p>
+            <p id="basket">Items: x0</p>
+            <button class="btn-3-shop" type="submit">Checkout</button>
+        </form>
+        <div class="btn-222-shop">
+            <button class="btn-2-shop" onclick="emptyCart()">Empty Cart</button>
+        </div>
+    </div>
+
+    <div class="footer">
+
+        <ul class="ul-footer">
+            <p>Quick Links</p>
+            <li><a class="home-li-footer" href="Home.html">Home</a></li>
+            <li><a class="home-li-footer" href="https://redirect.bmw.com/home?tl=grp-wdpl-bcom-mix-mn-.-nscf-.-.-footer"
+                    target="_blank">BMW in your country</a></li>
+            <li><a class="home-li-footer" href="https://www.bmwgroup.jobs/de/en.html" target="_blank">BMW Group
+                    Careers</a></li>
+            <li><a class="home-li-footer" href="https://www.bmw.com/en/footer/support-charging-products.html"
+                    target="_blank">Service Page Charging Products</a></li>
+        </ul>
+        <ul class="ul-footer">
+            <p>More BMW Websites</p>
+            <li><a class="home-li-footer" href="https://www.bmw-m.com/en/index.html" target="_blank">BMW M</a></li>
+            <li><a class="home-li-footer" href="https://www.bmw-m.com/motorsport" target="_blank">BMW M Motorsport</a>
+            </li>
+            <li><a class="home-li-footer" href="https://www.bmwgroup-classic.com/en.html" target="_blank">BMW Group
+                    Classic</a></li>
+            <li><a class="home-li-footer" href="https://www.bmwgroup.com/" target="_blank">BMW Group</a></li>
+            <li><a class="home-li-footer" href="https://www.bmwgroup.com/culture" target="_blank">BMW Group Culture</a>
+            </li>
+        </ul>
+        <ul class="ul-footer">
+            <p>Visit us on</p>
+            <li><a class="home-li-footer" href="https://www.facebook.com/BMW/" target="_blank">Facebook</a></li>
+            <li><a class="home-li-footer" href="https://twitter.com/bmw" target="_blank">X</a></li>
+            <li><a class="home-li-footer" href="https://www.instagram.com/bmw/" target="_blank">Instagram</a></li>
+            <li><a class="home-li-footer" href="https://www.youtube.com/user/BMW" target="_blank">YouTube</a></li>
+        </ul>
+        <ul class="ul-footer">
+            <p>CONTACT</p>
+            <li><a class="home-li-footer" href="contact.html">Contact Us</a></li>
+            <li><a class="home-li-footer" href="https://www.bmw.com.cy/en/fastlane/dealer-locator.html"
+                    target="_blank">Find a BMW Centre</a></li>
+        </ul>
+    </div>
+
+    <script src="workshop-CSS&JS/JS.js"></script>
+</body>
+
+</html>
