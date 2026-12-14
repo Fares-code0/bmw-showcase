@@ -8,9 +8,9 @@ A fully responsive, multi-page BMW fan website built with pure **HTML**, **CSS**
 
 | Page | File | Description |
 |------|------|-------------|
-| Home | `Home.html` | Hero section, video, CTA |
-| Models | `Items.html` | BMW model showcases with specs |
-| Shop | `Shop.html` | Car cards, basket & checkout form |
+| Home | `home.html` | Hero section, video, CTA |
+| Models | `items.html` | BMW model showcases with specs |
+| Shop | `shop.html` | Car cards, basket & checkout form |
 | Contact | `contact.html` | Contact form |
 
 ---
@@ -20,14 +20,14 @@ A fully responsive, multi-page BMW fan website built with pure **HTML**, **CSS**
 ```
 bmw-website/
 │
-├── Home.html
-├── Items.html
-├── Shop.html
+├── home.html
+├── items.html
+├── shop.html
 ├── contact.html
 │
-├── workshop-CSS&JS/
-│   ├── Style.css       # All styles — shared + per-page
-│   └── JS.js           # Hamburger menu + shop logic
+├── workshop-css&js/
+│   ├── style.css       # All styles — shared + per-page
+│   └── js.js           # Hamburger menu + shop logic
 │
 └── images/
     ├── logo-light.svg
@@ -87,7 +87,7 @@ JavaScript adds/removes `.nav--open` on the list and `.open` on the button (whic
 
 ## 🗂️ CSS Architecture
 
-`Style.css` is organised into 10 clearly labelled sections:
+`style.css` is organised into 10 clearly labelled sections:
 
 ```
 1.  Reset & Base
@@ -113,7 +113,7 @@ No build tools or installs needed. Just open any HTML file in a browser:
 git clone https://github.com/your-username/bmw-website.git
 
 # Open in browser
-open Home.html
+open home.html
 ```
 
 Or use a local server for best results (avoids video autoplay restrictions):
@@ -123,7 +123,7 @@ Or use a local server for best results (avoids video autoplay restrictions):
 
 # With Python
 python -m http.server 8000
-# then visit http://localhost:8000/Home.html
+# then visit http://localhost:8000/home.html
 ```
 
 ---
