@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.0",
+  "description": "Vehicle knowledge base for the BMW Showcase chatbot. Every value was copied from this repository's website files (items.html, shop.html, workshop-css&js/js.js). Missing values are null; nothing was taken from external sources.",
+  "price_disclaimer": "All prices are the prices listed on this website's Shop page (USD). They are not official or current BMW prices.",
+  "model_families": [
+    {
+      "id": "bmw-xm-family",
+      "name": "BMW XM",
+      "headline": "THE NEW BMW XM AUTOMOBILES.",
+      "engine_and_fuel_type": "Plug-in Hybrid",
+      "family_specifications": {
+        "performance": "350-550 kW (475-748 PS)"
+      },
+      "family_specifications_note": "The performance range is shown for the BMW XM model line as a whole on the Models page. It is not stated which value belongs to which variant.",
+      "shop_card": {
+        "title": "THE XM",
+        "label": "PLUG-IN HYBRID"
+      },
+      "variant_ids": [
+        "bmw-xm",
+        "bmw-xm-label-red"
+      ],
+      "source_page": "Models page and Shop page",
+      "source_url": "items.html"
+    },
+    {
+      "id": "bmw-m8-family",
+      "name": "BMW M8 / BMW 8 Series Gran Coupé M Automobiles",
+      "headline": "THE NEW BMW 8 SERIES GRAN COUPÉ M AUTOMOBILES.",
+      "engine_and_fuel_type": null,
+      "family_specifications": {},
+      "family_specifications_note": "The Models page describes the BMW M8 Competition Gran Coupé. The Shop page sells three other M8-family variants. The Shop card label 'PETROL' applies to the card as a whole.",
+      "shop_card": {
+        "title": "The BMW M8",
+        "label": "PETROL"
+      },
+      "variant_ids": [
+        "bmw-m8-competition-gran-coupe",
+        "bmw-m8",
+        "bmw-m8-gran-coupe",
+        "bmw-m850i-xdrive-gran-coupe"
+      ],
+      "source_page": "Models page and Shop page",
+      "source_url": "items.html"
+    },
+    {
+      "id": "bmw-ix3-family",
+      "name": "BMW iX3",
+      "headline": "THE BMW iX3.",
+      "engine_and_fuel_type": "Full-Electric",
+      "family_specifications": {
+        "electric_range": "up to 461 km*",
+        "power_consumption_kwh_per_100km": "18.0-17.6",
+        "co2_emissions_g_per_km_combined": "0"
+      },
+      "family_specifications_note": "These values are shown for the BMW iX3 in general on the Models page, not for a specific variant. The asterisk after the range is shown on the page without an explanation.",
+      "family_features": [
+        "Thanks to the standard-feature M Sport package in its new design, the BMW iX3 looks sportier than ever."
+      ],
+      "shop_card": {
+        "title": "THE iX3",
+        "label": "FULL-ELECTRIC"
+      },
+      "variant_ids": [
+        "bmw-ix3-impressive",
+        "bmw-ix3-inspiring"
+      ],
+      "source_page": "Models page and Shop page",
+      "source_url": "items.html"
+    },
+    {
+      "id": "bmw-7-series-m-family",
+      "name": "BMW 7 Series M Automobiles (BMW i7)",
+      "headline": "THE BMW 7 SERIES M AUTOMOBILES.",
+      "engine_and_fuel_type": "Full-Electric",
+      "family_specifications": {
+        "performance": "Up to 485 kW (660 hp)"
+      },
+      "family_specifications_note": "The Models page header says 'Up to 485 kW (660 hp)' while the BMW i7 M70 xDrive detail section says '485 kW (659 hp)'. The 'Full-Electric' label and the Shop card label are not confirmed for the BMW M760e xDrive Sedan.",
+      "shop_card": {
+        "title": "THE BMW i7",
+        "label": "FULL-ELECTRIC"
+      },
+      "variant_ids": [
+        "bmw-i7-m70-xdrive",
+        "bmw-m760e-xdrive-sedan"
+      ],
+      "source_page": "Models page and Shop page",
+      "source_url": "items.html"
+    },
+    {
+      "id": "bmw-x6-m-family",
+      "name": "BMW X6 M",
+      "headline": "THE NEW BMW X6 M AUTOMOBILES.",
+      "engine_and_fuel_type": "Petrol",
+      "family_specifications": {
+        "performance": "460 kW (625hp)"
+      },
+      "family_specifications_note": "The Models page header values are shown for the BMW X6 M model line. The detail section on the page describes the BMW X6 M Competition only.",
+      "shop_card": {
+        "title": "THE X6 M",
+        "label": "PETROL"
+      },
+      "variant_ids": [
+        "bmw-x6-m-competition",
+        "bmw-x6-m60i-xdrive"
+      ],
+      "source_page": "Models page and Shop page",
+      "source_url": "items.html"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "bmw-xm",
+      "name": "BMW XM",
+      "model": "BMW XM",
+      "variant": "BMW XM",
+      "family_id": "bmw-xm-family",
+      "price": 159995,
+      "currency": "USD",
+      "price_display": "$159,995",
+      "shop_option_label": "BMW XM",
+      "engine_and_fuel_type": "Plug-in Hybrid",
+      "shop_card_label": "PLUG-IN HYBRID",
+      "specifications": {
+        "power": "480 kW (653 hp)",
+        "torque": "800 Nm",
+        "acceleration_0_100_kmh": "4.3 s",
+        "engine": "High-Performance M TwinPower Turbo V8-cylinder petrol engine",
+        "fuel_consumption_combined_wltp_l_per_100km": "1.7-1.6",
+        "co2_emissions_combined_wltp_g_per_km": "39-35",
+        "energy_consumption_combined_wltp_kwh_per_100km": "34.5-33.0",
+        "electric_range": null
+      },
+      "features": [
+        "The perfect combination of BMW M High-performance and the innovation of a plug-in hybrid",
+        "BMW M Hybrid, first electrified M High-Performance derive",
+        "High-Performance M TwinPower Turbo V8-cylinder petrol engine",
+        "Adaptive M suspension Professional for high performance driving dynamics",
+        "M xDrive with M Sport differential"
+      ],
+      "notes": [],
+      "source_page": "Models page (specifications) and Shop page (price)",
+      "source_url": "items.html",
+      "price_source_url": "shop.html"
+    },
+    {
+      "id": "bmw-xm-label-red",
+      "name": "BMW XM Label Red",
+      "model": "BMW XM",
+      "variant": "Label Red",
+      "family_id": "bmw-xm-family",
+      "price": 185995,
+      "currency": "USD",
+      "price_display": "$185,995",
+      "shop_option_label": "BMW XM LABEL RED",
+      "engine_and_fuel_type": null,
+      "shop_card_label": "PLUG-IN HYBRID",
+      "specifications": {
+        "power": null,
+        "torque": null,
+        "acceleration_0_100_kmh": null,
+        "engine": null,
+        "fuel_consumption_combined_wltp_l_per_100km": null,
+        "co2_emissions_combined_wltp_g_per_km": null,
+        "energy_consumption_combined_wltp_kwh_per_100km": null,
+        "electric_range": null
+      },
+      "features": [],
+      "notes": [
+        "Only the name and price are listed on this website. The specifications on the Models page belong to the BMW XM and must not be applied to the Label Red.",
+        "The website does not state this variant's engine or fuel type. The Shop card label 'PLUG-IN HYBRID' is shared by every option on that card, so it is not confirmed for this variant."
+      ],
+      "source_page": "Shop page",
+      "source_url": "shop.html",
+      "price_source_url": "shop.html"
+    },
+    {
+      "id": "bmw-m8-competition-gran-coupe",
+      "name": "BMW M8 Competition Gran Coupé",
+      "model": "BMW M8",
+      "variant": "Competition Gran Coupé",
+      "family_id": "bmw-m8-family",
+      "price": null,
+      "currency": null,
+      "price_display": null,
+      "shop_option_label": null,
+      "engine_and_fuel_type": "Petrol (V8-cylinder petrol engine)",
+      "shop_card_label": null,
+      "specifications": {
+        "power": "460 kW (625 hp)",
+        "torque": "750 Nm",
+        "acceleration_0_100_kmh": "3.2 s",
+        "engine": "high-performance M TwinPower Turbo V8-cylinder petrol engine",
+        "transmission": "8-speed M Steptronic transmission with Drivelogic",
+        "drivetrain": "M xDrive with Active M differential",
+        "fuel_consumption_combined_l_per_100km": "11.6-11.2",
+        "co2_emissions_combined_g_per_km": "265-256"
+      },
+      "features": [
+        "Maximum driving dynamics and exclusiveness",
+        "With the BMW 8 Series Gran Coupé M Automobiles, you experience four-door luxury cars full of adrenaline-charged sportiness.",
+        "M xDrive with Active M differential and 8-speed M Steptronic transmission with Drivelogic",
+        "Exclusive design elements and equipment"
+      ],
+      "notes": [
+        "This variant is described on the Models page but is not offered on the Shop page, so no price is listed for it on this website."
+      ],
+      "source_page": "Models page",
+      "source_url": "items.html",
+      "price_source_url": null
+    },
+    {
+      "id": "bmw-m8",
+      "name": "The BMW M8",
+      "model": "BMW M8",
+      "variant": "The BMW M8",
+      "family_id": "bmw-m8-family",
+      "price": 150975,
+      "currency": "USD",
+      "price_display": "$150,975",
+      "shop_option_label": "The BMW M8",
+      "engine_and_fuel_type": null,
+      "shop_card_label": "PETROL",
+      "specifications": {},
+      "features": [],
+      "notes": [
+        "Only the name and price are listed. The specifications on the Models page belong to the BMW M8 Competition Gran Coupé, which is a different variant.",
+        "The website does not state this variant's engine or fuel type. The Shop card label 'PETROL' is shared by every option on that card, so it is not confirmed for this variant."
+      ],
+      "source_page": "Shop page",
+      "source_url": "shop.html",
+      "price_source_url": "shop.html"
+    },
+    {
+      "id": "bmw-m8-gran-coupe",
+      "name": "BMW M8 Gran Coupé",
+      "model": "BMW M8",
+      "variant": "Gran Coupé",
+      "family_id": "bmw-m8-family",
+      "price": 140795,
+      "currency": "USD",
+      "price_display": "$140,795",
+      "shop_option_label": "BMW M8 Gran Coupé",
+      "engine_and_fuel_type": null,
+      "shop_card_label": "PETROL",
+      "specifications": {},
+      "features": [],
+      "notes": [
+        "Only the name and price are listed. It is not the same as the BMW M8 Competition Gran Coupé described on the Models page.",
+        "The website does not state this variant's engine or fuel type. The Shop card label 'PETROL' is shared by every option on that card, so it is not confirmed for this variant."
+      ],
+      "source_page": "Shop page",
+      "source_url": "shop.html",
+      "price_source_url": "shop.html"
+    },
+    {
+      "id": "bmw-m850i-xdrive-gran-coupe",
+      "name": "BMW M850i xDrive Gran Coupé",
+      "model": "BMW M850i",
+      "variant": "xDrive Gran Coupé",
+      "family_id": "bmw-m8-family",
+      "price": 106300,
+      "currency": "USD",
+      "price_display": "$106,300",
+      "shop_option_label": "BMW M850i xDrive Gran Coupé",
+      "engine_and_fuel_type": null,
+      "shop_card_label": "PETROL",
+      "specifications": {},
+      "features": [],
+      "notes": [
+        "The BMW M850i is a different vehicle from the BMW M8. Only the name and price are listed on this website.",
+        "The website does not state this variant's engine or fuel type. The Shop card label 'PETROL' is shared by every option on that card, so it is not confirmed for this variant."
+      ],
+      "source_page": "Shop page",
+      "source_url": "shop.html",
+      "price_source_url": "shop.html"
+    },
+    {
+      "id": "bmw-ix3-impressive",
+      "name": "BMW iX3 Model Impressive",
+      "model": "BMW iX3",
+      "variant": "Impressive",
+      "family_id": "bmw-ix3-family",
+      "price": 70000,
+      "currency": "USD",
+      "price_display": "$70,000",
+      "shop_option_label": "THE iX3 MODEL IMPRESSIV",
+      "engine_and_fuel_type": "Full-Electric",
+      "shop_card_label": "FULL-ELECTRIC",
+      "specifications": {},
+      "features": [
+        "100% electric: the optional \"Impressive\" model builds on the standard \"Inspiring\" model.",
+        "20\" M aerodynamic wheels 890 M Bicolour",
+        "Harman Kardon surround sound system with BMW IconicSounds Electric",
+        "And many further optional equipment"
+      ],
+      "notes": [
+        "The Shop option label is spelled 'IMPRESSIV' on the website; the Models page spells it 'IMPRESSIVE'.",
+        "The Models page calls Impressive the optional model that builds on the standard Inspiring model, yet the Shop lists Impressive at a lower price than Inspiring. Report the prices exactly as listed and do not explain the difference."
+      ],
+      "source_page": "Models page (features) and Shop page (price)",
+      "source_url": "items.html",
+      "price_source_url": "shop.html"
+    },
+    {
+      "id": "bmw-ix3-inspiring",
+      "name": "BMW iX3 Model Inspiring",
+      "model": "BMW iX3",
+      "variant": "Inspiring",
+      "family_id": "bmw-ix3-family",
+      "price": 114900,
+      "currency": "USD",
+      "price_display": "$114,900",
+      "shop_option_label": "THE iX3 MODEL INSPIRING",
+      "engine_and_fuel_type": "Full-Electric",
+      "shop_card_label": "FULL-ELECTRIC",
+      "specifications": {},
+      "features": [],
+      "notes": [
+        "The Models page calls Inspiring the \"standard\" iX3 model and lists no features specifically for it.",
+        "The Impressive features (20\" wheels, Harman Kardon sound system) are listed for the Impressive model only and must not be applied to Inspiring."
+      ],
+      "source_page": "Models page and Shop page (price)",
+      "source_url": "shop.html",
+      "price_source_url": "shop.html"
+    },
+    {
+      "id": "bmw-i7-m70-xdrive",
+      "name": "BMW i7 M70 xDrive",
+      "model": "BMW i7",
+      "variant": "M70 xDrive Sedan",
+      "family_id": "bmw-7-series-m-family",
+      "price": 169495,
+      "currency": "USD",
+      "price_display": "$169,495",
+      "shop_option_label": "BMW i7 M70 xDRIVE",
+      "engine_and_fuel_type": "Full-Electric (all-electric)",
+      "shop_card_label": "FULL-ELECTRIC",
+      "specifications": {
+        "power": "485 kW (659 hp)",
+        "torque": null,
+        "acceleration_0_100_kmh": "3.7 s",
+        "drivetrain": "Two BMW M eDrive engines with BMW xDrive",
+        "suspension": "M Executive Drive Pro suspension and variable sport steering",
+        "energy_consumption_combined_wltp_kwh_per_100km": "23.7-20.8",
+        "electric_range_wltp_km": "490-559",
+        "co2_emissions": "Zero local CO2 emissions",
+        "fast_charging": "Fast charge up to 170 km in 10 minutes"
+      },
+      "features": [
+        "Two BMW M eDrive engines with BMW xDrive",
+        "M Executive Drive Pro suspension and variable sport steering",
+        "Up to 559 km range and zero local CO2 emissions",
+        "Fast charge up to 170 km in 10 minutes"
+      ],
+      "notes": [
+        "The Models page header says 'Up to 485 kW (660 hp)' while this variant's detail section says '485 kW (659 hp)'. The detail value is used here."
+      ],
+      "source_page": "Models page (specifications) and Shop page (price)",
+      "source_url": "items.html",
+      "price_source_url": "shop.html"
+    },
+    {
+      "id": "bmw-m760e-xdrive-sedan",
+      "name": "BMW M760e xDrive Sedan",
+      "model": "BMW M760e",
+      "variant": "xDrive Sedan",
+      "family_id": "bmw-7-series-m-family",
+      "price": 214000,
+      "currency": "USD",
+      "price_display": "$214,000",
+      "shop_option_label": "BMW M760e xDRIVE SEDAN",
+      "engine_and_fuel_type": null,
+      "shop_card_label": "FULL-ELECTRIC",
+      "specifications": {},
+      "features": [],
+      "notes": [
+        "Only the name and price are listed. The BMW i7 M70 xDrive specifications must not be applied to this vehicle.",
+        "The website does not state this variant's engine or fuel type. The Shop card label 'FULL-ELECTRIC' is shared by every option on that card, so it is not confirmed for this variant."
+      ],
+      "source_page": "Shop page",
+      "source_url": "shop.html",
+      "price_source_url": "shop.html"
+    },
+    {
+      "id": "bmw-x6-m-competition",
+      "name": "BMW X6 M Competition",
+      "model": "BMW X6 M",
+      "variant": "Competition",
+      "family_id": "bmw-x6-m-family",
+      "price": 128195,
+      "currency": "USD",
+      "price_display": "$128,195",
+      "shop_option_label": "BMW X6 M Competition",
+      "engine_and_fuel_type": "Petrol",
+      "shop_card_label": "PETROL",
+      "specifications": {
+        "power": "460 kW (625 hp)",
+        "torque": "750 Nm",
+        "acceleration_0_100_kmh": "3.9 s",
+        "engine": "High performance M TwinPower Turbo V8-cylinder petrol engine with 625 hp",
+        "transmission": "M Steptronic Sport transmission with Drivelogic",
+        "suspension": "Adaptive M specific suspension with Active M differential",
+        "fuel_consumption_combined_wltp_l_per_100km": "12.9-12.6",
+        "co2_emissions_combined_wltp_g_per_km": "293-284"
+      },
+      "features": [
+        "Maximum driving dynamics in exclusive design",
+        "High performance M TwinPower Turbo V8-cylinder petrol engine with 625 hp",
+        "Adaptive M specific suspension with Active M differential",
+        "M Steptronic Sport transmission with Drivelogic"
+      ],
+      "notes": [],
+      "source_page": "Models page (specifications) and Shop page (price)",
+      "source_url": "items.html",
+      "price_source_url": "shop.html"
+    },
+    {
+      "id": "bmw-x6-m60i-xdrive",
+      "name": "BMW X6 M60i xDrive",
+      "model": "BMW X6",
+      "variant": "M60i xDrive",
+      "family_id": "bmw-x6-m-family",
+      "price": 94300,
+      "currency": "USD",
+      "price_display": "$94,300",
+      "shop_option_label": "X6 M60i xDrive",
+      "engine_and_fuel_type": null,
+      "shop_card_label": "PETROL",
+      "specifications": {},
+      "features": [],
+      "notes": [
+        "Only the name and price are listed. The BMW X6 M Competition specifications must not be applied to this vehicle.",
+        "The website does not state this variant's engine or fuel type. The Shop card label 'PETROL' is shared by every option on that card, so it is not confirmed for this variant."
+      ],
+      "source_page": "Shop page",
+      "source_url": "shop.html",
+      "price_source_url": "shop.html"
+    }
+  ],
+  "data_conflicts": [
+    {
+      "topic": "BMW i7 M70 xDrive horsepower",
+      "details": "Models page header: 'Up to 485 kW (660 hp)'. Detail section: '485 kW (659 hp)'.",
+      "handling": "Both values are kept; vehicle record uses the detail value. Mention both if asked.",
+      "source_url": "items.html"
+    },
+    {
+      "topic": "BMW iX3 Impressive vs Inspiring pricing",
+      "details": "Models page: Impressive is the optional model built on the standard Inspiring model. Shop: Impressive $70,000, Inspiring $114,900.",
+      "handling": "Prices are kept exactly as listed; no assumption which is correct.",
+      "source_url": "shop.html"
+    },
+    {
+      "topic": "BMW iX3 Impressive spelling",
+      "details": "Shop option label 'THE iX3 MODEL IMPRESSIV'; Models page 'MODEL IMPRESSIVE'.",
+      "handling": "Treated as the same variant; name uses 'Impressive'.",
+      "source_url": "shop.html"
+    },
+    {
+      "topic": "BMW M8 variants",
+      "details": "Models page describes the 'BMW M8 Competition Gran Coupé'. The Shop sells 'The BMW M8', 'BMW M8 Gran Coupé' and 'BMW M850i xDrive Gran Coupé'. It is not stated which Shop option, if any, is the Competition Gran Coupé.",
+      "handling": "Kept as four separate records; M8 Competition Gran Coupé has no price.",
+      "source_url": "items.html"
+    },
+    {
+      "topic": "Shop card labels shared by several options",
+      "details": "Each Shop card shows one fuel/engine label (e.g. 'FULL-ELECTRIC' on the i7 card) regardless of which option is selected.",
+      "handling": "Label applied to variants only where another part of the site confirms it; otherwise noted as card-level.",
+      "source_url": "shop.html"
+    }
+  ]
+}

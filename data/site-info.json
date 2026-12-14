@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "description": "General website knowledge for the BMW Showcase chatbot. Every value was copied from this repository's website files. Nothing was taken from external sources.",
+  "website": {
+    "name": "BMW Showcase (BMW fan website)",
+    "summary": "A multi-page BMW fan website with a home page, a Models page that shows BMW model specifications, a Shop page with car cards and a basket, and a Contact page with a contact form.",
+    "disclaimer": "This is a personal fan project for educational purposes. All BMW branding, logos, and imagery are property of BMW AG.",
+    "language": "English",
+    "source_page": "README",
+    "source_url": "readme.md"
+  },
+  "pages": [
+    {
+      "id": "home",
+      "title": "Home",
+      "nav_label": "Home",
+      "url": "home.html",
+      "summary": "Hero section promoting the BMW XM, a looping video, and a link to BMW Explained.",
+      "content": [
+        "Hero heading: 'The BMW XM MYSTIQUE ALLURE'",
+        "Hero text: 'Tailored with high-fashion materials'",
+        "Hero button: 'Discover more' (links to the Models page)",
+        "Video section text: 'Learn everything about BMW here'",
+        "Video section button: 'BMW EXPLAINED' (opens an external BMW page in a new tab)"
+      ],
+      "source_url": "home.html"
+    },
+    {
+      "id": "models",
+      "title": "Models",
+      "nav_label": "Models",
+      "url": "items.html",
+      "summary": "Showcase of five BMW model lines with performance, fuel type, consumption, emissions, range and feature details: BMW XM, BMW M8 Competition Gran Coupé, BMW iX3, BMW i7 M70 xDrive (BMW 7 Series M Automobiles), and BMW X6 M Competition.",
+      "content": [
+        "Each model section has a 'Buy Now!' button that links to the Shop page.",
+        "Detailed vehicle data is stored in data/cars.json."
+      ],
+      "source_url": "items.html"
+    },
+    {
+      "id": "shop",
+      "title": "Shop",
+      "nav_label": "Shop",
+      "url": "shop.html",
+      "summary": "'FIND YOUR BMW.' Five car cards with a dropdown to choose a variant, the listed price, an 'ADD TO BASKET' button, and a basket with a checkout form.",
+      "content": [
+        "Card 1 'THE XM' (PLUG-IN HYBRID): BMW XM, BMW XM LABEL RED",
+        "Card 2 'The BMW M8' (PETROL): The BMW M8, BMW M8 Gran Coupé, BMW M850i xDrive Gran Coupé",
+        "Card 3 'THE iX3' (FULL-ELECTRIC): THE iX3 MODEL IMPRESSIV, THE iX3 MODEL INSPIRING",
+        "Card 4 'THE BMW i7' (FULL-ELECTRIC): BMW i7 M70 xDRIVE, BMW M760e xDRIVE SEDAN",
+        "Card 5 'THE X6 M' (PETROL): BMW X6 M Competition, X6 M60i xDrive",
+        "Prices for every variant are stored in data/cars.json."
+      ],
+      "source_url": "shop.html"
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "nav_label": "Contact Us",
+      "url": "contact.html",
+      "summary": "'BMW GROUP CONTACT.' page with a 'Get in touch.' contact form.",
+      "content": [
+        "Page text: 'Do you have any suggestions, questions or complaints? Please select your topic and your request will be forwarded to the responsible team. You will be contacted soon.'",
+        "Form fields (all required): Name, Surname, Email, 'Write your issue...'",
+        "Form button: 'Send'"
+      ],
+      "source_url": "contact.html"
+    }
+  ],
+  "navigation": {
+    "main_menu": [
+      { "label": "Home", "url": "home.html" },
+      { "label": "Models", "url": "items.html" },
+      { "label": "Shop", "url": "shop.html" },
+      { "label": "Contact Us", "url": "contact.html" }
+    ],
+    "mobile_menu": "On screens 768px wide or smaller, the menu is opened with a hamburger button at the top of the page.",
+    "source_url": "home.html"
+  },
+  "footer": {
+    "description": "The same footer appears on every page. Apart from 'Home' and 'Contact Us', its links open external websites in a new tab.",
+    "sections": [
+      {
+        "heading": "Quick Links",
+        "links": [
+          { "label": "Home", "url": "home.html", "external": false },
+          { "label": "BMW in your country", "url": "https://redirect.bmw.com/home?tl=grp-wdpl-bcom-mix-mn-.-nscf-.-.-footer", "external": true },
+          { "label": "BMW Group Careers", "url": "https://www.bmwgroup.jobs/de/en.html", "external": true },
+          { "label": "Service Page Charging Products", "url": "https://www.bmw.com/en/footer/support-charging-products.html", "external": true }
+        ]
+      },
+      {
+        "heading": "More BMW Websites",
+        "links": [
+          { "label": "BMW M", "url": "https://www.bmw-m.com/en/index.html", "external": true },
+          { "label": "BMW M Motorsport", "url": "https://www.bmw-m.com/motorsport", "external": true },
+          { "label": "BMW Group Classic", "url": "https://www.bmwgroup-classic.com/en.html", "external": true },
+          { "label": "BMW Group", "url": "https://www.bmwgroup.com/", "external": true },
+          { "label": "BMW Group Culture", "url": "https://www.bmwgroup.com/culture", "external": true }
+        ]
+      },
+      {
+        "heading": "Visit us on",
+        "links": [
+          { "label": "Facebook", "url": "https://www.facebook.com/BMW/", "external": true },
+          { "label": "X", "url": "https://twitter.com/bmw", "external": true },
+          { "label": "Instagram", "url": "https://www.instagram.com/bmw/", "external": true },
+          { "label": "YouTube", "url": "https://www.youtube.com/user/BMW", "external": true }
+        ]
+      },
+      {
+        "heading": "CONTACT",
+        "links": [
+          { "label": "Contact Us", "url": "contact.html", "external": false },
+          { "label": "Find a BMW Centre", "url": "https://www.bmw.com.cy/en/fastlane/dealer-locator.html", "external": true }
+        ]
+      }
+    ],
+    "source_url": "home.html"
+  },
+  "contact": {
+    "how_to_contact": "Use the contact form on the Contact page (contact.html). Fill in Name, Surname, Email and your issue, then press 'Send'.",
+    "page_text": "Do you have any suggestions, questions or complaints? Please select your topic and your request will be forwarded to the responsible team. You will be contacted soon.",
+    "form_fields": ["Name", "Surname", "Email", "Write your issue..."],
+    "dealer_locator": { "label": "Find a BMW Centre", "url": "https://www.bmw.com.cy/en/fastlane/dealer-locator.html", "note": "External link in the footer." },
+    "phone": null,
+    "email": null,
+    "address": null,
+    "opening_hours": null,
+    "notes": [
+      "The website lists no phone number, email address, postal address or opening hours. Do not invent any.",
+      "The page mentions selecting a topic, but the form has no topic selector."
+    ],
+    "source_page": "Contact page",
+    "source_url": "contact.html"
+  },
+  "shop": {
+    "headline": "FIND YOUR BMW.",
+    "how_to_buy": [
+      "Choose a variant from the dropdown on a car card. The card's name and price update to the selected variant.",
+      "Press 'ADD TO BASKET'. The basket shows the number of items and the total.",
+      "In the BASKET section, choose a payment method, enter the card number, expiry date and CVV, then press 'Checkout'.",
+      "'Empty Cart' removes all items from the basket."
+    ],
+    "payment_methods": ["Visa", "Mastercard"],
+    "checkout_fields": ["Payment method (Visa or MasterCard)", "Card Number (four groups of up to 4 digits)", "Expire Date (month and year)", "CVV (up to 3 digits)"],
+    "tax": "At checkout, a 10% charge is added to the basket total when the total is $1,000 or more, and the visitor is asked to confirm the final amount.",
+    "currency": "USD",
+    "price_disclaimer": "Prices are the prices listed on this website's Shop page. They are not official or current BMW prices.",
+    "notes": [
+      "The website does not mention delivery, financing, leasing, test drives, trade-ins or warranties. Do not invent information about them."
+    ],
+    "source_page": "Shop page",
+    "source_url": "shop.html"
+  },
+  "services": {
+    "available_on_this_website": [
+      "Browse BMW model information on the Models page",
+      "Add cars to a basket and check out on the Shop page",
+      "Send a message through the contact form on the Contact page"
+    ],
+    "external_links": [
+      { "label": "BMW EXPLAINED", "url": "https://www.bmw.com/en/bmw-explained.html", "source_url": "home.html" },
+      { "label": "Find a BMW Centre", "url": "https://www.bmw.com.cy/en/fastlane/dealer-locator.html", "source_url": "contact.html" },
+      { "label": "Service Page Charging Products", "url": "https://www.bmw.com/en/footer/support-charging-products.html", "source_url": "home.html" }
+    ],
+    "note": "External links are listed only as links shown on this website. Their content is not part of the knowledge base.",
+    "source_url": "home.html"
+  },
+  "chatbot_rules": [
+    "Answer in English only.",
+    "Use only data/cars.json and data/site-info.json. If the answer is not there, say the website does not provide that information.",
+    "Never transfer specifications from one variant to another (for example BMW XM vs BMW XM Label Red, BMW M8 Competition Gran Coupé vs BMW M850i xDrive Gran Coupé, BMW i7 M70 xDrive vs BMW M760e xDrive Sedan, BMW X6 M Competition vs BMW X6 M60i xDrive, iX3 Impressive vs iX3 Inspiring).",
+    "Always describe prices as prices listed on this website, never as official or current BMW prices.",
+    "Do not invent prices, specifications, features, or contact details."
+  ]
+}
