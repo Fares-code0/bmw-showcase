@@ -1,10 +1,10 @@
-# 🚗 BMW Fan Website
+# BMW Fan Website
 
 A fully responsive, multi-page BMW fan website built with pure **HTML**, **CSS**, and **JavaScript** — no frameworks, no dependencies.
 
 ---
 
-## 📸 Pages
+## Pages
 
 | Page | File | Description |
 |------|------|-------------|
@@ -15,7 +15,7 @@ A fully responsive, multi-page BMW fan website built with pure **HTML**, **CSS**
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 bmw-website/
@@ -39,7 +39,7 @@ bmw-website/
 
 ---
 
-## ✨ Features
+## Features
 
 - **Fully responsive** — works on desktop, tablet, and mobile
 - **Smooth hamburger menu** — slides open/closed with CSS `max-height` transition
@@ -51,7 +51,7 @@ bmw-website/
 
 ---
 
-## 🧠 How the Hamburger Menu Works
+## How the Hamburger Menu Works
 
 The menu uses a **`max-height` CSS transition** — the only reliable way to animate a collapsing list:
 
@@ -85,7 +85,7 @@ JavaScript adds/removes `.nav--open` on the list and `.open` on the button (whic
 
 ---
 
-## 🗂️ CSS Architecture
+## CSS Architecture
 
 `style.css` is organised into 10 clearly labelled sections:
 
@@ -104,7 +104,7 @@ JavaScript adds/removes `.nav--open` on the list and `.open` on the button (whic
 
 ---
 
-## 🛠️ Setup
+## Setup
 
 No build tools or installs needed. Just open any HTML file in a browser:
 
@@ -128,7 +128,7 @@ python -m http.server 8000
 
 ---
 
-## 🧩 Tech Stack
+## Tech Stack
 
 | Technology | Usage |
 |------------|-------|
