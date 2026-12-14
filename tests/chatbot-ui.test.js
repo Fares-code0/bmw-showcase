@@ -107,6 +107,24 @@ const sel = {
     return page;
   }
 
+  // The panel animates (CSS transitions), so wait for the end states.
+  const panelState = (page) =>
+    page.$eval(sel.panel, (p) => ({
+      hidden: p.hidden,
+      display: getComputedStyle(p).display,
+      opacity: Number(getComputedStyle(p).opacity),
+      transform: getComputedStyle(p).transform,
+      pointerEvents: getComputedStyle(p).pointerEvents,
+      inert: p.inert,
+      running: p.getAnimations().length,
+    }));
+  const waitOpen = (page) =>
+    page.waitForFunction(() => {
+      const p = document.querySelector(".bmw-chat__panel");
+      return !p.hidden && p.getAnimations().length === 0 && getComputedStyle(p).opacity === "1";
+    });
+  const waitClosed = (page) => page.waitForSelector(sel.panel, { state: "hidden" });
+
   // ════ Integration on every page ═══════════════════════════════
   await test("strict (case-sensitive) server: chatbot.css/js load with 200 on every page", async () => {
     for (const p of PAGES) {
@@ -167,14 +185,220 @@ const sel = {
     assert(await page.isVisible(sel.panel), "opened by launcher");
     assert((await page.getAttribute(sel.launcher, "aria-expanded")) === "true");
     assert(await page.evaluate(() => document.activeElement.classList.contains("bmw-chat__input")), "input focused");
+    await waitOpen(page);
     await page.click(sel.close);
-    assert(!(await page.isVisible(sel.panel)), "closed by close button");
+    assert((await page.getAttribute(sel.launcher, "aria-expanded")) === "false");
+    await waitClosed(page);
     await page.click(sel.launcher);
+    await waitOpen(page);
     await page.keyboard.press("Escape");
-    assert(!(await page.isVisible(sel.panel)), "closed by Escape");
+    await waitClosed(page);
     await page.click(sel.launcher);
+    await waitOpen(page);
     await page.click(sel.launcher);
-    assert(!(await page.isVisible(sel.panel)), "closed by launcher toggle");
+    await waitClosed(page);
+    await page.context().close();
+  });
+
+  // ════ Open / close animation ═══════════════════════════════════
+  await test("animation: panel hidden (display:none) on load, created closed — no flash", async () => {
+    const page = await newPage();
+    await page.goto(BASE + "home.html", { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".bmw-chat", { state: "attached" });
+    const st = await panelState(page);
+    assert(st.hidden && st.display === "none", JSON.stringify(st));
+    await page.context().close();
+  });
+
+  await test("animation: opening fades in, moves up and scales 96% → 100% (~340ms ease-out)", async () => {
+    const page = await newPage();
+    await page.goto(BASE + "home.html");
+    const t = await page.$eval(sel.panel, (p) => getComputedStyle(p).transitionDuration);
+    assert(t === "0.22s, 0.22s", `closing duration ${t}`);
+    // Start the open and sample the computed state at intervals in-page
+    const samples = await page.evaluate(async () => {
+      const p = document.querySelector(".bmw-chat__panel");
+      document.querySelector(".bmw-chat__launcher").click();
+      const read = () => {
+        const cs = getComputedStyle(p);
+        const m = new DOMMatrix(cs.transform);
+        return { op: Number(cs.opacity), ty: m.m42, sc: m.a, dur: cs.transitionDuration, ease: cs.transitionTimingFunction };
+      };
+      const out = [read()];
+      for (const ms of [60, 140, 500]) {
+        await new Promise((r) => setTimeout(r, ms - (out.length > 1 ? [60, 140, 500][out.length - 2] : 0)));
+        out.push(read());
+      }
+      return out;
+    });
+    const [s0, s60, s140, end] = samples;
+    assert(s0.dur === "0.34s, 0.34s", `opening duration ${s0.dur}`);
+    assert(s0.ease.includes("cubic-bezier(0.22, 1, 0.36, 1)"), s0.ease);
+    assert(s0.op < 0.5 && s0.ty > 4 && s0.sc < 0.99, `starts low/transparent/small ${JSON.stringify(s0)}`);
+    assert(s60.op > 0 && s60.op < 1, `mid-animation opacity ${s60.op}`);
+    assert(s140.ty < s0.ty && s140.sc > s0.sc, "moves up and grows");
+    assert(end.op === 1 && Math.abs(end.ty) < 0.01 && Math.abs(end.sc - 1) < 0.001, `end ${JSON.stringify(end)}`);
+    await page.context().close();
+  });
+
+  await test("animation: closing fades out, moves down and shrinks, stays in layout until done, then hidden", async () => {
+    const page = await newPage();
+    await page.goto(BASE + "home.html");
+    await page.click(sel.launcher);
+    await waitOpen(page);
+    const samples = await page.evaluate(async () => {
+      const p = document.querySelector(".bmw-chat__panel");
+      document.querySelector(".bmw-chat__close").click();
+      const read = () => {
+        const cs = getComputedStyle(p);
+        const m = new DOMMatrix(cs.transform);
+        return { hidden: p.hidden, display: cs.display, op: Number(cs.opacity), ty: m.m42, sc: m.a, pe: cs.pointerEvents, inert: p.inert };
+      };
+      const out = [read()];
+      await new Promise((r) => setTimeout(r, 100));
+      out.push(read());
+      await new Promise((r) => setTimeout(r, 400));
+      out.push(read());
+      return out;
+    });
+    const [s0, mid, end] = samples;
+    assert(!s0.hidden && s0.display === "flex", `not removed instantly ${JSON.stringify(s0)}`);
+    assert(s0.pe === "none" && s0.inert, "not clickable/focusable while closing");
+    assert(!mid.hidden && mid.op > 0 && mid.op < 1, `mid fade ${JSON.stringify(mid)}`);
+    assert(mid.ty > 0 && mid.sc < 1, `moves down + shrinks ${JSON.stringify(mid)}`);
+    assert(end.hidden && end.display === "none", `hidden after transition ${JSON.stringify(end)}`);
+    await page.context().close();
+  });
+
+  await test("animation: clicks during the closing animation do not reach the panel", async () => {
+    const page = await newPage();
+    const calls = mockBackend(page);
+    await page.goto(BASE + "home.html");
+    await page.click(sel.launcher);
+    await waitOpen(page);
+    const box = await page.locator(sel.suggestion).first().boundingBox();
+    await page.evaluate(() => document.querySelector(".bmw-chat__close").click());
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await waitClosed(page);
+    await page.waitForTimeout(200);
+    assert(calls.length === 0, "suggestion received a click while closing");
+    await page.context().close();
+  });
+
+  await test("animation: reopening immediately after closing ends fully open and usable", async () => {
+    const page = await newPage();
+    const calls = mockBackend(page);
+    await page.goto(BASE + "home.html");
+    await page.click(sel.launcher);
+    await waitOpen(page);
+    await page.evaluate(async () => {
+      document.querySelector(".bmw-chat__close").click();
+      await new Promise((r) => setTimeout(r, 60)); // mid-close
+      document.querySelector(".bmw-chat__launcher").click();
+    });
+    await waitOpen(page);
+    await page.waitForTimeout(500); // past any stale close timer
+    const st = await panelState(page);
+    assert(!st.hidden && st.opacity === 1 && st.pointerEvents === "auto" && !st.inert, JSON.stringify(st));
+    await page.fill(sel.input, "still works?");
+    await page.press(sel.input, "Enter");
+    await page.waitForSelector(sel.source);
+    assert(calls.length === 1);
+    await page.context().close();
+  });
+
+  await test("animation: rapid repeated clicks settle in the right state without flicker", async () => {
+    for (const clicks of [7, 10]) {
+      const page = await newPage();
+      await page.goto(BASE + "home.html");
+      // record every hidden-attribute change during the burst
+      await page.evaluate(() => {
+        window.__hiddenFlips = 0;
+        new MutationObserver((m) => (window.__hiddenFlips += m.length)).observe(document.querySelector(".bmw-chat__panel"), { attributes: true, attributeFilter: ["hidden"] });
+      });
+      await page.evaluate(async (n) => {
+        const b = document.querySelector(".bmw-chat__launcher");
+        for (let i = 0; i < n; i++) {
+          b.click();
+          await new Promise((r) => setTimeout(r, 25));
+        }
+      }, clicks);
+      await page.waitForTimeout(700);
+      const st = await panelState(page);
+      const expectOpen = clicks % 2 === 1;
+      if (expectOpen) assert(!st.hidden && st.opacity === 1 && st.running === 0, `${clicks}: ${JSON.stringify(st)}`);
+      else assert(st.hidden && st.display === "none", `${clicks}: ${JSON.stringify(st)}`);
+      // the panel is unhidden once and (if closed) hidden once — no on/off flashing
+      const flips = await page.evaluate(() => window.__hiddenFlips);
+      assert(flips === (expectOpen ? 1 : 2), `${clicks} clicks → ${flips} hidden flips`);
+      assert(page.errors.length === 0, page.errors.join(";"));
+      await page.context().close();
+    }
+  });
+
+  await test("animation: typing and sending during the opening animation works", async () => {
+    const page = await newPage();
+    const calls = mockBackend(page);
+    await page.goto(BASE + "home.html");
+    await page.evaluate(() => document.querySelector(".bmw-chat__launcher").click());
+    await page.keyboard.type("fast typist"); // input is focused immediately
+    await page.keyboard.press("Enter");
+    await page.waitForSelector(sel.source);
+    assert(calls.length === 1 && calls[0].body.message === "fast typist", JSON.stringify(calls));
+    await page.context().close();
+  });
+
+  await test("animation: no layout shift — page size and launcher position unchanged", async () => {
+    for (const opts of [{}, { ...devices["iPhone 12"] }]) {
+      const page = await newPage(opts);
+      await page.goto(BASE + "shop.html");
+      const measure = () =>
+        page.evaluate(() => ({ w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight, y: window.scrollY }));
+      const before = await measure();
+      const lb = await page.locator(sel.launcher).boundingBox();
+      await page.evaluate(() => document.querySelector(".bmw-chat__launcher").click());
+      const during = await measure();
+      await waitOpen(page);
+      const open = await measure();
+      if (!opts.isMobile) {
+        const lb2 = await page.locator(sel.launcher).boundingBox();
+        assert(lb.x === lb2.x && lb.y === lb2.y, "launcher moved");
+      }
+      assert(JSON.stringify(before) === JSON.stringify(during) && JSON.stringify(before) === JSON.stringify(open), `${JSON.stringify([before, during, open])}`);
+      await page.context().close();
+    }
+  });
+
+  await test("animation: prefers-reduced-motion → opacity-only short fade, no movement", async () => {
+    const page = await newPage({ reducedMotion: "reduce" });
+    await page.goto(BASE + "home.html");
+    const s0 = await page.evaluate(() => {
+      const p = document.querySelector(".bmw-chat__panel");
+      document.querySelector(".bmw-chat__launcher").click();
+      const cs = getComputedStyle(p);
+      return { transform: cs.transform, dur: cs.transitionDuration, prop: cs.transitionProperty };
+    });
+    assert(s0.transform === "none" && s0.prop === "opacity" && s0.dur === "0.12s", JSON.stringify(s0));
+    await waitOpen(page);
+    await page.click(sel.close);
+    await waitClosed(page);
+    await page.context().close();
+  });
+
+  await test("animation: panel open on the previous page reappears instantly in place (no replay)", async () => {
+    const page = await newPage();
+    await page.goto(BASE + "home.html");
+    await page.click(sel.launcher);
+    await waitOpen(page);
+    await page.goto(BASE + "items.html", { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".bmw-chat", { state: "attached" });
+    const st = await panelState(page);
+    assert(!st.hidden && st.opacity === 1 && st.running === 0 && st.transform === "matrix(1, 0, 0, 1, 0, 0)", JSON.stringify(st));
+    // later toggles animate normally again
+    await page.waitForTimeout(100);
+    await page.click(sel.close);
+    assert((await panelState(page)).running > 0, "close should animate after restore");
+    await waitClosed(page);
     await page.context().close();
   });
 
@@ -447,6 +671,7 @@ const sel = {
       mockBackend(page);
       await page.goto(BASE + p);
       await page.click(sel.launcher);
+      await waitOpen(page);
       const vp = page.viewportSize();
       const box = await page.locator(sel.panel).boundingBox();
       assert(box.x >= 0 && box.y >= 0 && box.x + box.width <= vp.width && box.y + box.height <= vp.height, `${p}: ${JSON.stringify(box)}`);
@@ -477,6 +702,7 @@ const sel = {
       assert(await page.locator(".nav__list").evaluate((n) => n.classList.contains("nav--open")), `${p}: menu did not open`);
       await page.click(".nav__hamburger");
       await page.click(sel.launcher);
+      await waitOpen(page);
       const vp = page.viewportSize();
       const box = await page.locator(sel.panel).boundingBox();
       assert(Math.round(box.width) === vp.width && Math.round(box.height) === vp.height, `${p}: panel ${JSON.stringify(box)}`);
@@ -486,7 +712,7 @@ const sel = {
         await page.screenshot({ path: path.join(SHOT_DIR, "mobile-shop-chat-open.png") });
       }
       await page.click(sel.close);
-      assert(!(await page.isVisible(sel.panel)));
+      await waitClosed(page);
       assert(await page.isVisible(sel.launcher), "launcher back");
       if (SHOT_DIR && p === "shop.html") await page.screenshot({ path: path.join(SHOT_DIR, "mobile-shop-closed.png") });
       await page.context().close();
@@ -497,6 +723,7 @@ const sel = {
     const page = await newPage({ viewport: { width: 768, height: 1024 } });
     await page.goto(BASE + "contact.html");
     await page.click(sel.launcher);
+    await waitOpen(page);
     const box = await page.locator(sel.panel).boundingBox();
     assert(box.x >= 0 && box.x + box.width <= 768 && box.y >= 0, JSON.stringify(box));
     await page.context().close();

@@ -53,6 +53,9 @@
   // messages: [{ role: "user"|"assistant", content, sources?, isError? }]
   let state = loadState();
   let pending = false;
+  // Open/close animation sequencing (see setOpen)
+  const CLOSE_FALLBACK_MS = 400; // > CSS closing duration (220ms)
+  let hideTimer = null;
 
   // ─── DOM ──────────────────────────────────────────────────────
   const root = el("div", "bmw-chat");
@@ -133,21 +136,59 @@
   function mount() {
     document.body.appendChild(root);
     render();
+    // A panel left open on the previous page reappears without animating
+    root.classList.add("bmw-chat--instant");
     setOpen(state.open, false);
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("bmw-chat--instant")));
   }
 
   // ─── OPEN / CLOSE ─────────────────────────────────────────────
+  // Animation is pure CSS (opacity + transform transitions on
+  // .bmw-chat__panel--visible). JS only sequences the states:
+  //   open:  remove [hidden] → flush styles → add --visible (animates in)
+  //   close: remove --visible → after transition set [hidden]
+  // Rapid clicks: each call cancels the previous pending close step.
+
   function setOpen(open, focus = true) {
     state.open = open;
-    panel.hidden = !open;
     root.classList.toggle("bmw-chat--open", open);
     launcher.setAttribute("aria-expanded", String(open));
     launcher.setAttribute("aria-label", open ? "Close chat assistant" : "Open chat assistant");
     saveState();
+
+    stopCloseWatch(); // cancels a pending close step (rapid clicks)
+
     if (open) {
+      panel.inert = false;
+      const wasHidden = panel.hidden;
+      panel.hidden = false;
       scrollToBottom();
-      if (focus) input.focus();
+      if (focus) input.focus({ preventScroll: true });
+      // Commit the start state (transparent, slightly lower, 96%) before
+      // adding --visible, otherwise the browser skips the transition.
+      // When reopened mid-close the panel simply reverses from where it is.
+      if (wasHidden) void panel.offsetWidth;
+      panel.classList.add("bmw-chat__panel--visible");
+    } else if (!panel.hidden) {
+      panel.inert = true; // no focus or clicks while fading out
+      panel.classList.remove("bmw-chat__panel--visible");
+      panel.addEventListener("transitionend", onCloseEnd);
+      hideTimer = setTimeout(finishClose, CLOSE_FALLBACK_MS); // in case transitionend never fires
     }
+  }
+
+  function onCloseEnd(e) {
+    if (e.target === panel && e.propertyName === "opacity") finishClose();
+  }
+
+  function finishClose() {
+    stopCloseWatch();
+    if (!state.open) panel.hidden = true; // reopened meanwhile → stay visible
+  }
+
+  function stopCloseWatch() {
+    clearTimeout(hideTimer);
+    panel.removeEventListener("transitionend", onCloseEnd);
   }
 
   function clearConversation() {
