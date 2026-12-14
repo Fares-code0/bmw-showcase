@@ -173,7 +173,7 @@ Top-level keys:
 5. Respect each vehicle's `notes` and the `data_conflicts` list. For example, the i7 shows both 659 hp and 660 hp, and the iX3 Impressive costs less than Inspiring on the Shop page.
 6. Keep Ollama server-side only. The browser must never reach Ollama (port 11434) directly.
 7. **Hosting / origin:** serve `/api/chat` from the **same origin** as the website (for example, the Backend also serves the static files, or a reverse proxy). Then the default `apiUrl` works and no CORS is needed. If you use a different origin, allow CORS for `POST` with `Content-Type: application/json` (this triggers a preflight `OPTIONS`). Opening the HTML via `file://` will not reach the API.
-8. **Case-sensitive file paths (important if you serve the site from Linux):** see Open questions #1.
+8. Filenames are lowercase and case-sensitive (`home.html`, `items.html`, `shop.html`, `contact.html`). Use them exactly as written in `sources[].url`.
 
 ## 5. Quick manual check once the Backend runs
 
@@ -187,7 +187,7 @@ Expect `{"reply":"...$159,995...","sources":[{"title":"...","url":"items.html"}]
 
 ## 6. Open questions / decisions needed
 
-1. **Existing path case mismatch (pre-existing, not changed).** The files are lowercase (`home.html`, `items.html`, `workshop-css&js/style.css`, `js.js`, `images/logo_bmw.svg`, …). The pages reference them in mixed case (`Home.html`, `Items.html`, `workshop-CSS&JS/Style.css`, `JS.js`, `images/Logo_BMW.svg`, `images/BMW_M_M.png`, …). On a case-sensitive server (Linux, Express static, nginx), the site's own CSS, JS, navigation links and several images return 404. The chatbot files use correct lowercase paths and load either way. The site owner needs to decide whether to fix those references. That falls outside both Person A's and Person B's chatbot scope.
+1. ~~Path case mismatch~~ **Resolved:** every page reference now matches the real lowercase filenames, so the site works on case-sensitive servers (Linux, Express static, nginx). `tests/chatbot-ui.test.js` fails if any local file returns 404.
 2. Should the Backend serve the static site too (simplest, same origin), or run behind a proxy? See assumption 7.
 3. Is the 10-message history window and 1000-character message limit acceptable for the chosen model's context size? Both are adjustable in `CONFIG`.
 4. Data conflicts kept as listed on the site (see `data_conflicts` in `cars.json`): the i7 hp values 659 vs 660, iX3 Impressive/Inspiring prices, which Shop M8 option (if any) is the "M8 Competition Gran Coupé", and Shop card labels shared across variants. The site owner should confirm the intended values.

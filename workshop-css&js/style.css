@@ -648,7 +648,7 @@ body.home-page { background-color: #ffffff; }
     margin: 10px auto 50px;
     padding-bottom: 20px;
     box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
-    background-image: url(images/iiiiii.png);
+    background-image: url(../images/iiiiii.png);
     background-repeat: no-repeat;
     background-size: clamp(60px, 10vw, 150px);
     background-position: right 20px center;

@@ -121,6 +121,32 @@ const sel = {
     }
   });
 
+  await test("strict (case-sensitive) server: no local file returns 404 on any page", async () => {
+    for (const p of PAGES) {
+      const page = await newPage();
+      const missing = [];
+      page.on("response", (r) => r.url().startsWith(STRICT) && r.status() === 404 && missing.push(new URL(r.url()).pathname));
+      await page.goto(STRICT + p, { waitUntil: "load" });
+      assert(missing.length === 0, `${p}: ${missing.join(", ")}`);
+      await page.context().close();
+    }
+  });
+
+  await test("strict server: menu, cart and nav links work", async () => {
+    const page = await newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto(STRICT + "shop.html");
+    await page.click(".nav__hamburger");
+    assert(await page.locator(".nav__list").evaluate((n) => n.classList.contains("nav--open")), "menu did not open");
+    await page.click(".nav__hamburger");
+    await page.click(".card-1 .button-shop");
+    assert((await page.textContent("#totalCost")) === "Total: $159,995", await page.textContent("#totalCost"));
+    for (const href of await page.$$eval(".nav__list a", (as) => as.map((a) => a.href))) {
+      const res = await page.request.get(href);
+      assert(res.status() === 200, `${href} → ${res.status()}`);
+    }
+    await page.context().close();
+  });
+
   await test("widget present exactly once on every page, no JS errors", async () => {
     for (const p of PAGES) {
       const page = await newPage();
@@ -519,10 +545,10 @@ const sel = {
     await page.context().close();
   });
 
-  await test("regression: navigation links reach every page (case-insensitive host)", async () => {
+  await test("regression: navigation links reach every page", async () => {
     const page = await newPage();
     await page.goto(BASE + "home.html");
-    for (const [label, re] of [["Models", /Items\.html/i], ["Shop", /Shop\.html/i], ["Contact Us", /contact\.html/], ["Home", /Home\.html/i]]) {
+    for (const [label, re] of [["Models", /items\.html$/], ["Shop", /shop\.html$/], ["Contact Us", /contact\.html$/], ["Home", /home\.html$/]]) {
       await Promise.all([page.waitForURL(re), page.click(`.nav__list >> text=${label}`)]);
       await page.waitForSelector(sel.launcher);
     }
