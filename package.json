@@ -1,31 +1,32 @@
-﻿{
-    "name":  "chatbot",
-    "version":  "1.0.0",
-    "description":  "A fully responsive, multi-page BMW fan website built with pure **HTML**, **CSS**, and **JavaScript** â€” no frameworks, no dependencies.",
-    "main":  "server.js",
-    "directories":  {
-                        "doc":  "docs",
-                        "test":  "tests"
-                    },
-    "scripts":  {
-                    "start":  "node server.js",
-                    "dev":  "node --watch server.js"
-                },
-    "repository":  {
-                       "type":  "git",
-                       "url":  "git+https://github.com/Fares-code0/bmw-showcase.git"
-                   },
-    "keywords":  [
-
-                 ],
-    "author":  "",
-    "license":  "ISC",
-    "type":  "commonjs",
-    "bugs":  {
-                 "url":  "https://github.com/Fares-code0/bmw-showcase/issues"
-             },
-    "homepage":  "https://github.com/Fares-code0/bmw-showcase#readme",
-    "dependencies":  {
-                         "express":  "^5.3.0"
-                     }
+{
+  "name": "chatbot",
+  "version": "1.0.0",
+  "description": "A fully responsive, multi-page BMW fan website built with HTML, CSS, JavaScript, and an Express chatbot backend.",
+  "main": "server.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test:api": "node --test tests/api.test.js",
+    "test:knowledge": "node tests/validate-knowledge-base.js",
+    "test:browser": "node tests/chatbot-ui.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fares-code0/bmw-showcase.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Fares-code0/bmw-showcase/issues"
+  },
+  "homepage": "https://github.com/Fares-code0/bmw-showcase#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
 }
