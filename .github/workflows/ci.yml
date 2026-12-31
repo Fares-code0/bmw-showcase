@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  quality-and-tests:
-    name: Node ${{ matrix.node }} / Quality & Tests
+  backend-quality-security:
+    name: Node ${{ matrix.node }} / Backend, Data & Security
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -38,14 +38,43 @@ jobs:
         run: npm ci
 
       - name: Check JavaScript syntax
+        shell: bash
         run: |
-          node --check server.js
-          node --check chatbot/chatbot.js
-          node --check tests/validate-knowledge-base.js
-          node --check tests/chatbot-ui.test.js
+          set -euo pipefail
+          while IFS= read -r file; do
+            node --check "$file"
+          done < <(git ls-files '*.js')
 
       - name: Validate BMW knowledge base
-        run: node tests/validate-knowledge-base.js
+        run: npm run test:knowledge
+
+      - name: Run Backend API integration tests
+        run: npm run test:api
+
+      - name: Audit production and development dependencies
+        run: npm audit --audit-level=high
+
+  browser-accessibility:
+    name: Node ${{ matrix.node }} / Browser & Accessibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
 
       - name: Install browser-test dependency
         run: npm install --no-save --package-lock=false playwright
@@ -53,5 +82,8 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Run chatbot and website browser regression tests
-        run: node tests/chatbot-ui.test.js
+      - name: Run website and chatbot browser regression tests
+        run: npm run test:browser
+
+      - name: Run accessibility smoke tests
+        run: npm run test:accessibility
