@@ -79,7 +79,7 @@
       </header>
       <div class="bmw-chat__messages" role="log" aria-live="polite"></div>
       <form class="bmw-chat__form">
-        <textarea class="bmw-chat__input" rows="1" aria-label="Your message"></textarea>
+        <textarea class="bmw-chat__input" name="bmw-chat-message" id="bmw-chat-message" rows="1" aria-label="Your message"></textarea>
         <button type="submit" class="bmw-chat__send" aria-label="Send message">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor"/></svg>
         </button>
